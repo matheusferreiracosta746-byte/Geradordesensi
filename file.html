@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Sensi</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#111;
+color:#fff;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+#app{
+width:420px;
+background:#1c1c1c;
+padding:20px;
+border-radius:15px;
+position:relative;
+box-shadow:0 0 20px cyan;
+}
+
+h2{
+text-align:center;
+margin-bottom:15px;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:cyan;
+font-weight:bold;
+cursor:pointer;
+}
+
+#resultado{
+margin-top:15px;
+padding:10px;
+background:#2a2a2a;
+border-radius:10px;
+}
+
+#gear{
+position:absolute;
+left:-50px;
+top:10px;
+font-size:30px;
+cursor:pointer;
+}
+
+#config{
+display:none;
+position:absolute;
+left:-180px;
+top:60px;
+background:#222;
+padding:10px;
+border-radius:10px;
+width:170px;
+}
+
+#campoFamoso{
+display:none;
+}
+
+#fov{
+display:none;
+position:fixed;
+width:280px;
+height:280px;
+border:3px solid lime;
+border-radius:50%;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+pointer-events:none;
+z-index:9999;
+}
+
+.valor{
+text-align:center;
+font-size:20px;
+margin-top:5px;
+}
+</style>
+</head>
+<body>
+
+<div id="fov"></div>
+
+<div id="app">
+
+<div id="gear" onclick="abrirConfig()">⚙️</div>
+
+<div id="config">
+<p>Cor do Gerador</p>
+<select onchange="trocarCor(this.value)">
+<option value="cyan">Azul</option>
+<option value="red">Vermelho</option>
+<option value="lime">Verde</option>
+<option value="gold">Dourado</option>
+<option value="purple">Roxo</option>
+</select>
+</div>
+
+<h2>GERADOR DE SENSI</h2>
+
+<select id="tipoSensi">
+<option value="">Escolha uma opção</option>
+<option value="normal">Gerar Sensi Normal</option>
+<option value="famoso">Gerar Sensi de Famosos</option>
+</select>
+
+<div id="campoFamoso">
+<input id="famoso" placeholder="@do_famoso">
+</div>
+
+<button onclick="gerar()">Gerar Sensi</button>
+
+<div id="resultado">
+Aguardando geração...
+</div>
+
+<br>
+
+<label>Calibrador de Mira (0 a 100)</label>
+
+<input
+type="range"
+min="0"
+max="100"
+value="50"
+id="calibrador">
+
+<div class="valor" id="valor">
+50
+</div>
+
+<button onclick="toggleFov()">
+Ativar / Desativar FOV
+</button>
+
+<select>
+<option>Cabeça</option>
+<option>Pescoço</option>
+<option>Corpo</option>
+</select>
+
+</div>
+
+<script>
+
+document.getElementById("tipoSensi").addEventListener("change",function(){
+
+if(this.value=="famoso"){
+document.getElementById("campoFamoso").style.display="block";
+}else{
+document.getElementById("campoFamoso").style.display="none";
+}
+
+});
+
+document.getElementById("calibrador").oninput=function(){
+document.getElementById("valor").innerText=this.value;
+};
+
+function gerar(){
+
+let tipo=document.getElementById("tipoSensi").value;
+
+if(tipo==""){
+alert("Escolha uma opção.");
+return;
+}
+
+if(tipo=="normal"){
+
+let geral=Math.floor(Math.random()*101)+100;
+let red=Math.floor(Math.random()*101)+100;
+let x2=Math.floor(Math.random()*101)+100;
+let x4=Math.floor(Math.random()*101)+100;
+
+document.getElementById("resultado").innerHTML=
+`
+<b>SENSI NORMAL</b><br><br>
+Geral: ${geral}<br>
+Red Dot: ${red}<br>
+2X: ${x2}<br>
+4X: ${x4}
+`;
+
+}
+
+if(tipo=="famoso"){
+
+let nome=document.getElementById("famoso").value || "@famoso";
+
+let base=nome.length;
+
+let geral=100+(base*7)%101;
+let red=100+(base*11)%101;
+let x2=100+(base*13)%101;
+let x4=100+(base*17)%101;
+
+document.getElementById("resultado").innerHTML=
+`
+<b>${nome}</b><br><br>
+Geral: ${geral}<br>
+Red Dot: ${red}<br>
+2X: ${x2}<br>
+4X: ${x4}
+`;
+
+}
+
+}
+
+function toggleFov(){
+
+let f=document.getElementById("fov");
+
+if(f.style.display=="block"){
+f.style.display="none";
+}else{
+f.style.display="block";
+}
+
+}
+
+function abrirConfig(){
+
+let c=document.getElementById("config");
+
+if(c.style.display=="block"){
+c.style.display="none";
+}else{
+c.style.display="block";
+}
+
+}
+
+function trocarCor(cor){
+
+document.getElementById("app").style.boxShadow=
+"0 0 20px "+cor;
+
+}
+
+</script>
+
+</body>
+</html>
